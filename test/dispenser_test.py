@@ -1,9 +1,6 @@
 
 import pytest
-
-from src import fuel
 from src.dispenser import Dispenser
-from src.fuel import Fuel
 
 
 class TestDispenser:
@@ -87,3 +84,17 @@ class TestDispenser:
         with pytest.raises(ValueError):
             dispenser.dispense_by_liter("Petrol", 55.0)
 
+
+    def test_thatDispenserCan_DispenseByFuelAmount(self, dispenser):
+        dispenser.create_fuel("Petrol", 500.0)
+        dispenser.create_fuel("Gasoline", 200.0)
+
+        assert dispenser.get_number_of_fuel() == 2
+        liter =  dispenser.dispense_by_amount("Petrol", 2000)
+        liter_two =  dispenser.dispense_by_amount("Gasoline", 1000)
+
+        assert liter == 4.0
+        assert liter_two == 5.0
+
+
+        

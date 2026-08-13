@@ -1,5 +1,4 @@
 import pytest
-from more_itertools.recipes import quantify
 
 from src.fuel import Fuel
 
@@ -39,3 +38,5 @@ class TestFuel:
 
         with pytest.raises(ValueError):
             fuel.reduce_quantity_by(51.0)
+
+
